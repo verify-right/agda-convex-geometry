@@ -124,24 +124,26 @@ open import Data.Unit.Base using (⊤; tt)
 open import Data.Vec.Base using (zipWith)
 import Data.Vec.Properties as V
 
+-- Σ k_j U_j
+dot : ∀ {m} → Vec ℕ m → Vec ℤ m → ℤ              -- Σ k_j U_j
+dot [] [] = 0ℤ
+dot (k ∷ ks) (u ∷ us) = + k * u + dot ks us
+
+-- U_j ≤ B and U_j² ≤ E for every j
+Bnd : ℕ → ℕ → ∀ {m} → Vec ℤ m → Set
+Bnd B E [] = ⊤
+Bnd B E (u ∷ us) = u ≤ + B × u * u ≤ + E × Bnd B E us
+
 private
   ssum : ∀ {m} → Vec ℕ m → ℤ                     -- Σ Q_j²
   ssum [] = 0ℤ
   ssum (q ∷ Q) = + (q ℕ.* q) + ssum Q
-
-  dot : ∀ {m} → Vec ℕ m → Vec ℤ m → ℤ              -- Σ k_j U_j
-  dot [] [] = 0ℤ
-  dot (k ∷ ks) (u ∷ us) = + k * u + dot ks us
 
   kvec : ℕ → ℕ → ∀ {m} → Vec ℕ m → Vec ℕ m         -- k_j = ⌊K Q_j / D⌋
   kvec K d = map (λ q → K ℕ.* q / suc d)
 
   upd : ∀ {m} → Vec ℕ m → Vec ℤ m → Vec ℕ m        -- Q_j ← max(0, Q_j + U_j)
   upd = zipWith (λ q u → pos (+ q + u))
-
-  Bnd : ℕ → ℕ → ∀ {m} → Vec ℤ m → Set
-  Bnd B E [] = ⊤
-  Bnd B E (u ∷ us) = u ≤ + B × u * u ≤ + E × Bnd B E us
 
   comb : ∀ x y a b t s c mc → x ≤ a + t + c → y ≤ b + s + mc → x + y ≤ (a + b) + (t + s) + (c + mc)
   comb x y a b t s c mc hx hy =
