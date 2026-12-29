@@ -305,3 +305,9 @@ Origin: the Lean code, paper or textbook cited in the comments of the module. A 
 |---|---|---|
 | [`Relation.ClosureOperator`](../src/Relation/ClosureOperator.agda) | Closure operators on families of generators. `return : ∀ {g x} → g ∋ x → C g x`; `bind : ∀ {g h x} → (∀ {y} → g ∋ y → C h y) → C g x → C h x` | [Altenkirch–Chapman–Uustalu, *Monads need not be endofunctors*](https://doi.org/10.2168/LMCS-11(1:3)2015) |
 | [`Relation.FirstAlongFold`](../src/Relation/FirstAlongFold.agda) | The first step of a left fold at which a property of the state fails. `input : E`; `first⇒change : ∀ {x} e es → P x → First P Q (states (step x e) es) → Change P Q x (e ∷ es)`; `change⇒first : ∀ {x es} → Change P Q x es → First P Q (states x es)`; `first-change : Universal (P ∪ Q) → ∀ {x} es → P x → Change P Q x es ⊎ All P (states x es)` |  |
+
+## Finite models for G3/G4 (conditional finite arguments; G3 and G4 stay open)
+
+| Module | Result | Origin |
+|---|---|---|
+| [`Arithmetic.GridSecondDifference`](../src/Arithmetic/GridSecondDifference.agda) | `second-difference-sum`: for `g : ℕ^b → ℤ` with `Lip` constants `s`, `N · Σ_{j∈[0,N)^b} Σ_i Δ_i g(j) ≤ N^b · 2 Σ s_i`. `exists-small-second-difference`, `exists-small-coordinate-differences` (with `Conv`): a grid point with `N · Δ_i g(j) ≤ 2 Σ s_k` for every `i`. Numeric core of the finite nearly straight path bound; no geometry. | abc-lean `Seminorm.exists_nearly_straight_paths` (finite averaging step) |
