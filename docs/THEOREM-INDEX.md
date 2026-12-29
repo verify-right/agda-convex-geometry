@@ -324,3 +324,4 @@ Origin: the Lean code, paper or textbook cited in the comments of the module. A 
 | `Arithmetic.DilationWindow` | `window`: a decreasing vector of natural scores with initial sum ≤ f(τ+1) has a common interval k ≤ f with coordinate oscillations ≤ τ, including all intermediate scores. | `BoundedDescent.descend`, `comparison` |
 | `Arithmetic.QuarticWindow` | `difference`, `remainder`, `interior`: for h(x)=x²(L−x)², L²(2h(x)−h(x−1)−h(x+1)) ≤ 18h(x). | Integer sum of squares, finite Fourier transference |
 | `Arithmetic.FiniteConcavity` | `growth`, `deficit`: with second differences ≤ e and nq ≤ Aₙ, n(A₀+q−A₁) ≤ A₀+n(n−1)e/2 on integer scores. | Finite quantitative form of `add_ghzRateOn_le_of_concave` |
+| `Arithmetic.TwistedRefinement` | `slice`, `finer`, `union`: the two partition comparisons for a cancellative colour operation and the union comparison for identity colours. | `Gaussian.Layout.size_refineByFibres_le_mul_exp_sub` |
