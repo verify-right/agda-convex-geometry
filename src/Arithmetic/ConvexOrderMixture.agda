@@ -192,18 +192,18 @@ E-flatten f [] = refl
 E-flatten f ((c , xs) ∷ A) =
   trans (E-++ f (map (c ,_) xs) (flatten A)) (cong₂ _+_ (E-scale f c xs) (E-flatten f A))
 
-private
-  -- The mixture that uses g in every component.
-  constant : List ℚ → Mixture → Mixture
-  constant g = map (λ p → proj₁ p , g)
+-- The mixture that uses g in every component.
+constant : List ℚ → Mixture → Mixture
+constant g = map (λ p → proj₁ p , g)
 
+private
   mix-constant : ∀ f g A → mix f (constant g A) ≡ total A * sumBy f g
   mix-constant f g [] = sym (Q.*-zeroˡ (sumBy f g))
   mix-constant f g ((c , _) ∷ A) =
     trans (cong (c * sumBy f g +_) (mix-constant f g A)) (sym (Q.*-distribʳ-+ (sumBy f g) c (total A)))
 
-  E-constant : ∀ f g A → E f (flatten (constant g A)) ≡ total A * sumBy f g
-  E-constant f g A = trans (E-flatten f (constant g A)) (mix-constant f g A)
+E-constant : ∀ f g A → E f (flatten (constant g A)) ≡ total A * sumBy f g
+E-constant f g A = trans (E-flatten f (constant g A)) (mix-constant f g A)
 
 karamata-mixture : ∀ f → Convex f → ∀ A g →
   mix one A ≡ total A * sumBy one g →
