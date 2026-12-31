@@ -3,15 +3,16 @@
 -- lists (4,0) and (2,2) against g = (3,1): (4,0) dominates g, (2,2) does
 -- not ((t = 2): Σ(gᵢ − 2)₊ = 1 > 0), and the summed hinges dominate,
 -- because (3,3,1,1) is majorized by (4,2,2,0). Hence the summed inequality
--- holds for x², 2·(9 + 1) ≤ 16 + 8.
+-- holds for x², 2·(9 + 1) ≤ 16 + 8. `square-bound-finite` proves it again
+-- from the hinge sums at the six entries alone.
 module Arithmetic.ConvexOrderMixtureExample where
 
-open import Data.List.Base using (List; []; _∷_)
+open import Data.List.Base using (List; []; _∷_; _++_)
 open import Data.Integer.Base using (+_)
 open import Data.Rational.Base using (ℚ; 1ℚ; _/_; _+_; _-_; _*_; _≤_)
 import Data.Rational.Properties as Q
 open import Data.Rational.Tactic.RingSolver using (solve-∀)
-open import Data.List.Relation.Unary.All using ([]; _∷_)
+open import Data.List.Relation.Unary.All as All using ([]; _∷_)
 open import Data.Nat.Base using (zero; suc)
 open import Data.Product.Base using (_,_)
 open import Data.Unit.Base using (tt)
@@ -21,6 +22,7 @@ open import Relation.Binary.PropositionalEquality using (_≡_; refl; sym; trans
 open import Arithmetic.DiscreteConvexInterpolationRational using (Convex; support⇒convex)
 open import Arithmetic.KaramataMajorization using (hingeSum; hinge-dominates; sumBy; Dominated; P)
 open import Arithmetic.ConvexOrderMixture
+open import Arithmetic.ConvexOrderFinite
 
 private
   q : Data.Integer.Base.ℤ → ℚ
@@ -97,3 +99,7 @@ square-bound = karamata-mixture sq sq-convex A g refl refl summed
 
 values : (total A * sumBy sq g ≡ q (+ 20)) Data.Product.Base.× (mix sq A ≡ q (+ 24))
 values = refl , refl
+
+square-bound-finite : total A * sumBy sq g ≤ mix sq A
+square-bound-finite = karamata-mixture-finite sq sq-convex A g refl refl
+  (from-yes (All.all? (λ t → total A * hingeSum t g Q.≤? mix (hinge t) A) (g ++ points (flatten A))))
