@@ -41,6 +41,7 @@ import Arithmetic.A9Final
 import Arithmetic.A9Induction
 import Arithmetic.A9LeafClassification
 import Arithmetic.A9Node
+import Arithmetic.AbelSummationPrefix
 import Arithmetic.AbsSecondDifference
 import Arithmetic.AffineDependence
 import Arithmetic.AngularOrder
