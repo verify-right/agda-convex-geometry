@@ -10,6 +10,8 @@
 --   `convex-order-finite`, `convex-order-weak-finite`,
 --   `karamata-mixture-finite`   the theorems of `ConvexOrderMixture` with
 --                        the finite check;
+--   `mixture-hinges`, `karamata-mixture-weak-finite`   mixtures of equal
+--                        mass: no moment hypothesis;
 --   `dominated⇔finite`   the finite check is also necessary;
 --   `convex-dominated?`  hence the hypotheses are decidable.
 -- Source: Shaked and Shanthikumar, Stochastic Orders, Thm. 3.A.1,
@@ -228,15 +230,46 @@ private
   ... | inj₁ m₁ = subst (z ∈_) (trans (sym (map-∘ g)) (map-id g)) m₁
   ... | inj₂ m₂ = points-constant g A m₂
 
--- The thresholds are the entries of g and of the lists of the mixture.
+-- Summed hinge domination at the entries of g and of the lists of the
+-- mixture gives it at every t. Only the masses are assumed equal.
+MixtureCheck : Mixture → List ℚ → Set
+MixtureCheck A g = All (λ t → total A * hingeSum t g ≤ mix (hinge t) A) (g ++ points (flatten A))
+
+private
+  module Flat (A : Mixture) (g : List ℚ) (mass : mix one A ≡ total A * sumBy one g)
+              (check : MixtureCheck A g) where
+    B C : Weighted
+    B = flatten (constant g A)
+    C = flatten A
+    B⊆ : points B ⊆ (g ++ points C)
+    B⊆ m = ∈-++⁺ˡ (points-constant g A m)
+    mass′ : E one B ≡ E one C
+    mass′ = trans (E-constant one g A) (trans (sym mass) (sym (E-flatten one A)))
+    check′ : All (λ t → E (hinge t) B ≤ E (hinge t) C) (g ++ points C)
+    check′ = All.map (λ {t} → subst₂ _≤_ (sym (E-constant (hinge t) g A)) (sym (E-flatten (hinge t) A))) check
+    hinges : ∀ t → E (hinge t) B ≤ E (hinge t) C
+    hinges = hinges-on B C (g ++ points C) B⊆ (∈-++⁺ʳ g) mass′ check′
+    moment : E id B ≤ E id C
+    moment = moment-on B C (g ++ points C) B⊆ (∈-++⁺ʳ g) mass′ check′
+
+mixture-hinges : ∀ A g → mix one A ≡ total A * sumBy one g → MixtureCheck A g →
+  ∀ t → total A * hingeSum t g ≤ mix (hinge t) A
+mixture-hinges A g mass check t =
+  subst₂ _≤_ (E-constant (hinge t) g A) (E-flatten (hinge t) A) (Flat.hinges A g mass check t)
+
 karamata-mixture-finite : ∀ f → Convex f → ∀ A g →
   mix one A ≡ total A * sumBy one g →
   mix id A ≡ total A * sumBy id g →
-  All (λ t → total A * hingeSum t g ≤ mix (hinge t) A) (g ++ points (flatten A)) →
+  MixtureCheck A g →
   total A * sumBy f g ≤ mix f A
 karamata-mixture-finite f cv A g mass moment check =
-  karamata-mixture f cv A g mass moment (λ t → subst₂ _≤_ (E-constant (hinge t) g A) (E-flatten (hinge t) A)
-    (hinges-on (flatten (constant g A)) (flatten A) (g ++ points (flatten A))
-      (λ m → ∈-++⁺ˡ (points-constant g A m)) (∈-++⁺ʳ g)
-      (trans (E-constant one g A) (trans (sym mass) (sym (E-flatten one A))))
-      (All.map (λ {s} → subst₂ _≤_ (sym (E-constant (hinge s) g A)) (sym (E-flatten (hinge s) A))) check) t))
+  karamata-mixture f cv A g mass moment (mixture-hinges A g mass check)
+
+-- For nondecreasing f no moment hypothesis is needed.
+karamata-mixture-weak-finite : ∀ f → Convex f → Increasing f → ∀ A g →
+  mix one A ≡ total A * sumBy one g →
+  MixtureCheck A g →
+  total A * sumBy f g ≤ mix f A
+karamata-mixture-weak-finite f cv inc A g mass check =
+  subst₂ _≤_ (E-constant f g A) (E-flatten f A) (convex-order-weak f cv inc B C mass′ moment hinges)
+  where open Flat A g mass check
