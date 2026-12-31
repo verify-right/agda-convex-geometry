@@ -251,6 +251,7 @@ import Arithmetic.DirectionalWidth
 import Arithmetic.DirectionalWidthDir
 import Arithmetic.DirectionalWidthK
 import Arithmetic.DiscreteChord
+import Arithmetic.DiscreteConvexInterpolationRational
 import Arithmetic.EarClip
 import Arithmetic.EarClipExample
 import Arithmetic.EdgeCrossing
