@@ -166,6 +166,17 @@ Origin: the Lean code, paper or textbook cited in the comments of the module. A 
 | [`Arithmetic.CroftonSiteCompat`](../src/Arithmetic/CroftonSiteCompat.agda), [`CroftonRefineRays`](../src/Arithmetic/CroftonRefineRays.agda) | `sectors-siteCompat`: every sector of `sectors sites` is `SiteCompat`. `Subdivides R R′` (insertion of strict-cone rays between consecutive rays); `price-refines`: `Subdivides` and `SiteCompat` give `priceOver (adj R′) ≋ priceOver (adj R)`; `price-refines-rays` for `price rk sites` (given `adj L ≡ sectors sites`). Open: `Subdivides` from "R ⊆ R′ sorted, antipodal, with axes". |  |
 | [`Arithmetic.CroftonConvexUnimodal`](../src/Arithmetic/CroftonConvexUnimodal.agda), [`CroftonChains`](../src/Arithmetic/CroftonChains.agda), [`CroftonDiagonalFacts`](../src/Arithmetic/CroftonDiagonalFacts.agda), [`CroftonDiagonalPrice`](../src/Arithmetic/CroftonDiagonalPrice.agda) | Uniform diagonal theorem. `convex-unimodal`: convex position (cross > 0 on cyclic triples) ⇒ values ⟨m,p_i⟩ rise then fall after rotating to the minimum vertex (Python check `examples/python/crofton_convex_unimodal.py`: 15962 cases, 0 failures). `diagonal-facts`: `mountain-sum` instantiated with `wt`, `signedW`. `diagonal-price`: for `Unique`, `Convex` sites `x∷y∷ys` with every cut of rank q, `price rk sites ≋ (q , half (closed Φ sites)) ∷ []`, Φ e = fr ℓ(e): half the perimeter times λ(q). `mountain-sum`'s `Tie` hypothesis weakened to the point set (existing module, no other clients). Regression corollaries for n = 3, 4 not derived (hypotheses differ). |  |
 
+## Convex piecewise-linear functions and majorization over ℚ
+
+| Module | Result | Origin |
+|---|---|---|
+| [`Arithmetic.HingeRepresentationRational`](../src/Arithmetic/HingeRepresentationRational.agda) | `representation`: a piecewise-linear function with nondecreasing breakpoints is affine plus Σ (slope jump)·(x − t)₊; `jumps-nonneg`; `affine-support`, `slope-mono`: nonnegative hinge combinations have a nondecreasing supporting slope. | Rockafellar, Convex Analysis, Thm. 24.2 |
+| [`Arithmetic.DiscreteConvexInterpolationRational`](../src/Arithmetic/DiscreteConvexInterpolationRational.agda) | `interp-node`, `interp-convex`: node values with nondecreasing secant slopes extend to a convex function on ℚ; `hinge-form`: a convex `f : ℚ → ℚ` agrees on any finite list with an affine function plus a nonnegative hinge sum. | Niculescu–Persson, §1.4 |
+| [`Arithmetic.AbelSummationPrefix`](../src/Arithmetic/AbelSummationPrefix.agda) | `abel`: Σwₖdₖ = wₙEₙ + Σ(wₖ − wₖ₊₁)Eₖ; `abel-nonneg`. | Apostol, Thm. 8.27 |
+| [`Arithmetic.KaramataMajorization`](../src/Arithmetic/KaramataMajorization.agda) | `karamata`, `karamata-weak`, `karamata-converse`, `hinge-dominates`, `hinge-converse`. Lists of equal length; the dominated list is decreasing. | Karamata 1932; Hardy–Littlewood–Pólya, Thm. 108; Marshall–Olkin–Arnold, Prop. 4.B.2 |
+| [`Arithmetic.ObjectiveGapSeparable`](../src/Arithmetic/ObjectiveGapSeparable.agda) | For F x = Σf(xᵢ): `first-order`, `gap-certificate` (computable over a finite candidate list), `majorization-gap`, `majorization-gap-nonneg`, `hinge-gap`. | Jaggi 2013, eq. (2) |
+| [`Arithmetic.KaramataMajorizationExample`](../src/Arithmetic/KaramataMajorizationExample.agda) | Example. | |
+
 ## Further modules
 
 ### Arithmetic
