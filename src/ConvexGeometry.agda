@@ -360,6 +360,7 @@ import Arithmetic.NoInfinitesimalsTower
 import Arithmetic.NoLengthInTower
 import Arithmetic.NoUniversalTower
 import Arithmetic.NodeGeomWidth
+import Arithmetic.ObjectiveGapSeparable
 import Arithmetic.OpenFactsAddPoint
 import Arithmetic.OpenFactsConverse
 import Arithmetic.OpenFactsListPrice
