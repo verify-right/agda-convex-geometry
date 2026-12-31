@@ -326,6 +326,7 @@ import Arithmetic.HullPopNeg
 import Arithmetic.HullSites
 import Arithmetic.HullSpread
 import Arithmetic.Intersecting
+import Arithmetic.KaramataMajorization
 import Arithmetic.L1Length
 import Arithmetic.LInfIdentity
 import Arithmetic.LenStr
