@@ -309,6 +309,7 @@ import Arithmetic.HalvingExample
 import Arithmetic.HalvingRecursion
 import Arithmetic.HalvingRecursionExample
 import Arithmetic.HexagonHalfPerimeter
+import Arithmetic.HingeRepresentationRational
 import Arithmetic.HullBetween
 import Arithmetic.HullChain
 import Arithmetic.HullCutPrice
