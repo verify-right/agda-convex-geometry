@@ -176,6 +176,8 @@ Origin: the Lean code, paper or textbook cited in the comments of the module. A 
 | [`Arithmetic.KaramataMajorization`](../src/Arithmetic/KaramataMajorization.agda) | `karamata`, `karamata-weak`, `karamata-converse`, `hinge-dominates`, `hinge-converse`. Lists of equal length; the dominated list is decreasing. | Karamata 1932; Hardy–Littlewood–Pólya, Thm. 108; Marshall–Olkin–Arnold, Prop. 4.B.2 |
 | [`Arithmetic.ObjectiveGapSeparable`](../src/Arithmetic/ObjectiveGapSeparable.agda) | For F x = Σf(xᵢ): `first-order`, `gap-certificate` (computable over a finite candidate list), `majorization-gap`, `majorization-gap-nonneg`, `hinge-gap`. | Jaggi 2013, eq. (2) |
 | [`Arithmetic.KaramataMajorizationExample`](../src/Arithmetic/KaramataMajorizationExample.agda) | Example. | |
+| [`Arithmetic.ConvexOrderMixture`](../src/Arithmetic/ConvexOrderMixture.agda) | `convex-order`, `convex-order-weak`, `convex-order-converse`: finite weighted point lists with equal mass, equal first moment and dominated hinge sums are ordered on convex functions, and conversely. `karamata-mixture`: (Σc_p)·Σf gᵢ ≤ Σ_p c_p Σ_i f x_{p,i} from domination of the summed hinges only. | Hardy–Littlewood–Pólya, Thm. 108; Shaked–Shanthikumar, Thm. 3.A.1 |
+| [`Arithmetic.ConvexOrderMixtureExample`](../src/Arithmetic/ConvexOrderMixtureExample.agda) | (4,0), (2,2) against (3,1): one list does not dominate, the sum does. | |
 
 ## Further modules
 
